@@ -74,6 +74,49 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
     return *this;
 }
 
+// Ustawia wartości z tablicy na przekątnej, a pozostałe elementy zeruje
+matrix& matrix::diagonalna(int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                dane[i * n + j] = (i == j) ? t[i] : 0;
+            }
+        }
+    }
+    return *this;
+}
+
+// Ustawia wartości z tablicy na przekątnej przesuniętej o k
+matrix& matrix::diagonalna_k(int k, int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = 0;
+        }
+
+        if (k > -n && k < n) {
+            int pierwszy_wiersz = (k < 0) ? -k : 0;
+            int koniec_wiersza = (k > 0) ? n - k : n;
+            int indeks_t = 0;
+
+            for (int i = pierwszy_wiersz; i < koniec_wiersza; i++) {
+                int j = i + k;
+                dane[i * n + j] = t[indeks_t++];
+            }
+        }
+    }
+    return *this;
+}
+
+// Przepisuje wartości z tablicy do wskazanej kolumny
+matrix& matrix::kolumna(int x, int* t) {
+    if (dane != nullptr && t != nullptr && x >= 0 && x < n) {
+        for (int i = 0; i < n; i++) {
+            dane[i * n + x] = t[i];
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
