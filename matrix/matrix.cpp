@@ -71,6 +71,16 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
     return *this;
 }
 
+// Przepisuje dane z tablicy t do wiersza y
+matrix& matrix::wiersz(int y, int* t) {
+    if (dane != nullptr && t != nullptr && y >= 0 && y < n) {
+        for (int kolumna = 0; kolumna < n; kolumna++) {
+            dane[y * n + kolumna] = t[kolumna];
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
