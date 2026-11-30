@@ -18,6 +18,9 @@ public:
     matrix& alokuj(int n);
     matrix& wstaw(int x, int y, int wartosc);
     int pokaz(int x, int y);
+    matrix& dowroc(void);
+    matrix& losuj(void);
+    matrix& losuj(int x);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);
 };
