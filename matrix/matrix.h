@@ -20,7 +20,13 @@ public:
     matrix& wiersz(int y, int* t);
     matrix& przekatna(void);
     matrix& pod_przekatna(void);
+    matrix& diagonalna(int* t);
+    matrix& diagonalna_k(int k, int* t);
+    matrix& kolumna(int x, int* t);
     int pokaz(int x, int y);
+    matrix& dowroc(void);
+    matrix& losuj(void);
+    matrix& losuj(int x);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);
 };

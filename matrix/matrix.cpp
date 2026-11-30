@@ -1,4 +1,7 @@
 #include "matrix.h"
+#include <random>
+#include <utility>
+#include <vector>
 
 // Konstruktor domyślny bez alokacji pamięci
 matrix::matrix(void) : n(0), pojemnosc(0), dane(nullptr) {}
@@ -76,6 +79,13 @@ matrix& matrix::wiersz(int y, int* t) {
     if (dane != nullptr && t != nullptr && y >= 0 && y < n) {
         for (int kolumna = 0; kolumna < n; kolumna++) {
             dane[y * n + kolumna] = t[kolumna];
+// Ustawia wartości z tablicy na przekątnej, a pozostałe elementy zeruje
+matrix& matrix::diagonalna(int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                dane[i * n + j] = (i == j) ? t[i] : 0;
+            }
         }
     }
     return *this;
@@ -87,6 +97,21 @@ matrix& matrix::przekatna(void) {
         for (int wiersz = 0; wiersz < n; wiersz++) {
             for (int kolumna = 0; kolumna < n; kolumna++) {
                 dane[wiersz * n + kolumna] = (wiersz == kolumna) ? 1 : 0;
+// Ustawia wartości z tablicy na przekątnej przesuniętej o k
+matrix& matrix::diagonalna_k(int k, int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = 0;
+        }
+
+        if (k > -n && k < n) {
+            int pierwszy_wiersz = (k < 0) ? -k : 0;
+            int koniec_wiersza = (k > 0) ? n - k : n;
+            int indeks_t = 0;
+
+            for (int i = pierwszy_wiersz; i < koniec_wiersza; i++) {
+                int j = i + k;
+                dane[i * n + j] = t[indeks_t++];
             }
         }
     }
@@ -100,6 +125,11 @@ matrix& matrix::pod_przekatna(void) {
             for (int kolumna = 0; kolumna < n; kolumna++) {
                 dane[wiersz * n + kolumna] = (wiersz > kolumna) ? 1 : 0;
             }
+// Przepisuje wartości z tablicy do wskazanej kolumny
+matrix& matrix::kolumna(int x, int* t) {
+    if (dane != nullptr && t != nullptr && x >= 0 && x < n) {
+        for (int i = 0; i < n; i++) {
+            dane[i * n + x] = t[i];
         }
     }
     return *this;
@@ -111,6 +141,52 @@ int matrix::pokaz(int x, int y) {
         return dane[x * n + y];
     }
     return 0;
+}
+
+// Zamienia wiersze z kolumnami
+matrix& matrix::dowroc(void) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                std::swap(dane[i * n + j], dane[j * n + i]);
+            }
+        }
+    }
+    return *this;
+}
+
+// Wypełnia macierz losowymi cyframi od 0 do 9
+matrix& matrix::losuj(void) {
+    if (dane != nullptr) {
+        static std::mt19937 generator(std::random_device{}());
+        std::uniform_int_distribution<int> rozklad(0, 9);
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = rozklad(generator);
+        }
+    }
+    return *this;
+}
+
+// Wypełnia losowymi cyframi x różnych elementów macierzy
+matrix& matrix::losuj(int x) {
+    if (dane != nullptr && x > 0) {
+        const int liczba_elementow = n * n;
+        const int liczba_losowan = x < liczba_elementow ? x : liczba_elementow;
+        std::vector<int> indeksy(liczba_elementow);
+        for (int i = 0; i < liczba_elementow; i++) {
+            indeksy[i] = i;
+        }
+
+        static std::mt19937 generator(std::random_device{}());
+        std::uniform_int_distribution<int> rozklad_cyfr(0, 9);
+        for (int i = 0; i < liczba_losowan; i++) {
+            std::uniform_int_distribution<int> rozklad_indeksow(i, liczba_elementow - 1);
+            int wylosowany_indeks = rozklad_indeksow(generator);
+            std::swap(indeksy[i], indeksy[wylosowany_indeks]);
+            dane[indeksy[i]] = rozklad_cyfr(generator);
+        }
+    }
+    return *this;
 }
 
 // Wypisanie macierzy na ekran
