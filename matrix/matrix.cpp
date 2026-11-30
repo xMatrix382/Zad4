@@ -81,6 +81,18 @@ matrix& matrix::wiersz(int y, int* t) {
     return *this;
 }
 
+// Ustawia jedynki na przekątnej głównej i zera poza nią
+matrix& matrix::przekatna(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = (wiersz == kolumna) ? 1 : 0;
+            }
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
