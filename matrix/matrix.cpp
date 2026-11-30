@@ -104,6 +104,16 @@ matrix& matrix::diagonalna_k(int k, int* t) {
     return *this;
 }
 
+// Przepisuje wartości z tablicy do wskazanej kolumny
+matrix& matrix::kolumna(int x, int* t) {
+    if (dane != nullptr && t != nullptr && x >= 0 && x < n) {
+        for (int i = 0; i < n; i++) {
+            dane[i * n + x] = t[i];
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
