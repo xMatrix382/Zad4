@@ -83,6 +83,27 @@ matrix& matrix::diagonalna(int* t) {
     return *this;
 }
 
+// Ustawia wartości z tablicy na przekątnej przesuniętej o k
+matrix& matrix::diagonalna_k(int k, int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = 0;
+        }
+
+        if (k > -n && k < n) {
+            int pierwszy_wiersz = (k < 0) ? -k : 0;
+            int koniec_wiersza = (k > 0) ? n - k : n;
+            int indeks_t = 0;
+
+            for (int i = pierwszy_wiersz; i < koniec_wiersza; i++) {
+                int j = i + k;
+                dane[i * n + j] = t[indeks_t++];
+            }
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
