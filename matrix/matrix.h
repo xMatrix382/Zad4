@@ -19,6 +19,7 @@ public:
     matrix& wstaw(int x, int y, int wartosc);
     matrix& wiersz(int y, int* t);
     matrix& przekatna(void);
+    matrix& pod_przekatna(void);
     int pokaz(int x, int y);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);

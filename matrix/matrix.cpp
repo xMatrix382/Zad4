@@ -93,6 +93,18 @@ matrix& matrix::przekatna(void) {
     return *this;
 }
 
+// Ustawia jedynki poniżej przekątnej głównej i zera na niej oraz nad nią
+matrix& matrix::pod_przekatna(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = (wiersz > kolumna) ? 1 : 0;
+            }
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
