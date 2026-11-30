@@ -74,6 +74,11 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
     return *this;
 }
 
+// Przepisuje dane z tablicy t do wiersza y
+matrix& matrix::wiersz(int y, int* t) {
+    if (dane != nullptr && t != nullptr && y >= 0 && y < n) {
+        for (int kolumna = 0; kolumna < n; kolumna++) {
+            dane[y * n + kolumna] = t[kolumna];
 // Ustawia wartości z tablicy na przekątnej, a pozostałe elementy zeruje
 matrix& matrix::diagonalna(int* t) {
     if (dane != nullptr && t != nullptr) {
@@ -86,6 +91,12 @@ matrix& matrix::diagonalna(int* t) {
     return *this;
 }
 
+// Ustawia jedynki na przekątnej głównej i zera poza nią
+matrix& matrix::przekatna(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = (wiersz == kolumna) ? 1 : 0;
 // Ustawia wartości z tablicy na przekątnej przesuniętej o k
 matrix& matrix::diagonalna_k(int k, int* t) {
     if (dane != nullptr && t != nullptr) {
@@ -107,6 +118,13 @@ matrix& matrix::diagonalna_k(int k, int* t) {
     return *this;
 }
 
+// Ustawia jedynki poniżej przekątnej głównej i zera na niej oraz nad nią
+matrix& matrix::pod_przekatna(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = (wiersz > kolumna) ? 1 : 0;
+            }
 // Przepisuje wartości z tablicy do wskazanej kolumny
 matrix& matrix::kolumna(int x, int* t) {
     if (dane != nullptr && t != nullptr && x >= 0 && x < n) {

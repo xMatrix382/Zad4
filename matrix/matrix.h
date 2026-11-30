@@ -17,6 +17,9 @@ public:
 
     matrix& alokuj(int n);
     matrix& wstaw(int x, int y, int wartosc);
+    matrix& wiersz(int y, int* t);
+    matrix& przekatna(void);
+    matrix& pod_przekatna(void);
     matrix& diagonalna(int* t);
     matrix& diagonalna_k(int k, int* t);
     matrix& kolumna(int x, int* t);
