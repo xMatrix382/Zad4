@@ -1,6 +1,7 @@
 #include "matrix.h"
 #include <random>
 #include <utility>
+#include <vector>
 
 // Konstruktor domyślny bez alokacji pamięci
 matrix::matrix(void) : n(0), pojemnosc(0), dane(nullptr) {}
@@ -100,6 +101,28 @@ matrix& matrix::losuj(void) {
         std::uniform_int_distribution<int> rozklad(0, 9);
         for (int i = 0; i < n * n; i++) {
             dane[i] = rozklad(generator);
+        }
+    }
+    return *this;
+}
+
+// Wypełnia losowymi cyframi x różnych elementów macierzy
+matrix& matrix::losuj(int x) {
+    if (dane != nullptr && x > 0) {
+        const int liczba_elementow = n * n;
+        const int liczba_losowan = x < liczba_elementow ? x : liczba_elementow;
+        std::vector<int> indeksy(liczba_elementow);
+        for (int i = 0; i < liczba_elementow; i++) {
+            indeksy[i] = i;
+        }
+
+        static std::mt19937 generator(std::random_device{}());
+        std::uniform_int_distribution<int> rozklad_cyfr(0, 9);
+        for (int i = 0; i < liczba_losowan; i++) {
+            std::uniform_int_distribution<int> rozklad_indeksow(i, liczba_elementow - 1);
+            int wylosowany_indeks = rozklad_indeksow(generator);
+            std::swap(indeksy[i], indeksy[wylosowany_indeks]);
+            dane[indeksy[i]] = rozklad_cyfr(generator);
         }
     }
     return *this;

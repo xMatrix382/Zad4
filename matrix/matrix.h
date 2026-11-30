@@ -20,6 +20,7 @@ public:
     int pokaz(int x, int y);
     matrix& dowroc(void);
     matrix& losuj(void);
+    matrix& losuj(int x);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);
 };
