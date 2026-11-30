@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <utility>
 
 // Konstruktor domyślny bez alokacji pamięci
 matrix::matrix(void) : n(0), pojemnosc(0), dane(nullptr) {}
@@ -77,6 +78,18 @@ int matrix::pokaz(int x, int y) {
         return dane[x * n + y];
     }
     return 0;
+}
+
+// Zamienia wiersze z kolumnami
+matrix& matrix::dowroc(void) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                std::swap(dane[i * n + j], dane[j * n + i]);
+            }
+        }
+    }
+    return *this;
 }
 
 // Wypisanie macierzy na ekran
