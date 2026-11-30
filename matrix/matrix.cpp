@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <random>
 #include <utility>
 
 // Konstruktor domyślny bez alokacji pamięci
@@ -87,6 +88,18 @@ matrix& matrix::dowroc(void) {
             for (int j = i + 1; j < n; j++) {
                 std::swap(dane[i * n + j], dane[j * n + i]);
             }
+        }
+    }
+    return *this;
+}
+
+// Wypełnia macierz losowymi cyframi od 0 do 9
+matrix& matrix::losuj(void) {
+    if (dane != nullptr) {
+        static std::mt19937 generator(std::random_device{}());
+        std::uniform_int_distribution<int> rozklad(0, 9);
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = rozklad(generator);
         }
     }
     return *this;
