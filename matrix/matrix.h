@@ -17,6 +17,7 @@ public:
 
     matrix& alokuj(int n);
     matrix& wstaw(int x, int y, int wartosc);
+    matrix& diagonalna(int* t);
     int pokaz(int x, int y);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);

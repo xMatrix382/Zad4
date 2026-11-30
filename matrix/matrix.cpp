@@ -71,6 +71,18 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
     return *this;
 }
 
+// Ustawia wartości z tablicy na przekątnej, a pozostałe elementy zeruje
+matrix& matrix::diagonalna(int* t) {
+    if (dane != nullptr && t != nullptr) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                dane[i * n + j] = (i == j) ? t[i] : 0;
+            }
+        }
+    }
+    return *this;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {
