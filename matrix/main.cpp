@@ -29,5 +29,25 @@ int main() {
     B.losuj(2);
     std::cout << "Macierz B po losuj(2) (dwa losowe elementy):\n" << B << "\n";
 
+    matrix E(3);
+    E.nad_przekatna();
+    std::cout << "Macierz E po nad_przekatna():\n" << E << "\n";
+
+    matrix F(4);
+    F.szachownica();
+    std::cout << "Macierz F po szachownica():\n" << F << "\n";
+
+    int dane_g[4] = { 1, 2, 3, 4 };
+    int dane_h[4] = { 5, 6, 7, 8 };
+    matrix G(2, dane_g);
+    matrix H(2, dane_h);
+    G + H;
+    std::cout << "Macierz G po G + H:\n" << G << "\n";
+
+    G * 2;
+    std::cout << "Macierz G po G * 2:\n" << G << "\n";
+    matrix I = 10 - G;
+    std::cout << "Macierz I po 10 - G:\n" << I << "\n";
+
     return 0;
 }
