@@ -1,0 +1,87 @@
+\doxysection{matrix/\+matrix.cpp File Reference}
+\hypertarget{matrix_8cpp}{}\label{matrix_8cpp}\index{matrix/matrix.cpp@{matrix/matrix.cpp}}
+{\ttfamily \+\#include "{}matrix.\+h"{}}\newline
+{\ttfamily \+\#include $<$random$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$utility$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{matrix_8cpp_a711f1d52f70d592dcf2670c3fc7598a9}{operator+}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{matrix_8cpp_a4cdb71e0bc2dd8f4f07302f5bb1056a6}{operator\texorpdfstring{$\ast$}{*}}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{matrix_8cpp_ac7bc63f68e73ed544fc255561975cfac}{operator-\/}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\item 
+std::\+ostream \& \doxymbox{\hyperlink{matrix_8cpp_a625fd7d8de973b022b66a66b403c636d}{operator$<$$<$}} (std::\+ostream \&o, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\end{DoxyCompactItemize}
+
+
+\label{matrix_8cpp_doc-func-members}
+\Hypertarget{matrix_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{matrix_8cpp_a4cdb71e0bc2dd8f4f07302f5bb1056a6}\index{matrix.cpp@{matrix.cpp}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!matrix.cpp@{matrix.cpp}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \label{matrix_8cpp_a4cdb71e0bc2dd8f4f07302f5bb1056a6} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Mnoznik. \\
+\hline
+{\em m} & Macierz, ktorej elementy zostana skopiowane przed wykonaniem dziaania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz bedaca wynikiem dziaania. 
+\end{DoxyReturn}
+\Hypertarget{matrix_8cpp_a711f1d52f70d592dcf2670c3fc7598a9}\index{matrix.cpp@{matrix.cpp}!operator+@{operator+}}
+\index{operator+@{operator+}!matrix.cpp@{matrix.cpp}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \label{matrix_8cpp_a711f1d52f70d592dcf2670c3fc7598a9} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator+ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skadnik skalarny. \\
+\hline
+{\em m} & Macierz, ktorej elementy zostana skopiowane przed wykonaniem dziaania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz bedaca wynikiem dziaania. 
+\end{DoxyReturn}
+\Hypertarget{matrix_8cpp_ac7bc63f68e73ed544fc255561975cfac}\index{matrix.cpp@{matrix.cpp}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!matrix.cpp@{matrix.cpp}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \label{matrix_8cpp_ac7bc63f68e73ed544fc255561975cfac} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator-\/ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Odjemna. \\
+\hline
+{\em m} & Macierz, ktorej elementy zostana skopiowane przed wykonaniem dziaania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz, ktorej elementy wynosza {\ttfamily a} minus odpowiednie elementy {\ttfamily m}. 
+\end{DoxyReturn}
+\Hypertarget{matrix_8cpp_a625fd7d8de973b022b66a66b403c636d}\index{matrix.cpp@{matrix.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!matrix.cpp@{matrix.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily \label{matrix_8cpp_a625fd7d8de973b022b66a66b403c636d} 
+std::\+ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{o}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Strumien wyjsciowy. \\
+\hline
+{\em m} & Macierz do zapisania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do strumienia {\ttfamily o}. 
+\end{DoxyReturn}

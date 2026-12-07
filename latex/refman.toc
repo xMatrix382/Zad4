@@ -1,0 +1,72 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\contentsline {chapter}{\numberline {1}matrix }{1}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Directory Hierarchy}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Directories}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Class Index}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Class List}{5}{section.3.1}%
+\contentsline {chapter}{\numberline {4}File Index}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}File List}{7}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Directory Documentation}{9}{chapter.5}%
+\contentsline {section}{\numberline {5.1}matrix Directory Reference}{9}{section.5.1}%
+\contentsline {chapter}{\numberline {6}Class Documentation}{11}{chapter.6}%
+\contentsline {section}{\numberline {6.1}matrix Class Reference}{11}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Detailed Description}{13}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Constructor \& Destructor Documentation}{13}{subsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.1.2.1}matrix()\hspace {0.1cm}{\footnotesize \ttfamily [1/4]}}{13}{subsubsection.6.1.2.1}%
+\contentsline {subsubsection}{\numberline {6.1.2.2}matrix()\hspace {0.1cm}{\footnotesize \ttfamily [2/4]}}{13}{subsubsection.6.1.2.2}%
+\contentsline {subsubsection}{\numberline {6.1.2.3}matrix()\hspace {0.1cm}{\footnotesize \ttfamily [3/4]}}{14}{subsubsection.6.1.2.3}%
+\contentsline {subsubsection}{\numberline {6.1.2.4}matrix()\hspace {0.1cm}{\footnotesize \ttfamily [4/4]}}{14}{subsubsection.6.1.2.4}%
+\contentsline {subsubsection}{\numberline {6.1.2.5}$\sim $matrix()}{14}{subsubsection.6.1.2.5}%
+\contentsline {subsection}{\numberline {6.1.3}Member Function Documentation}{14}{subsection.6.1.3}%
+\contentsline {subsubsection}{\numberline {6.1.3.1}alokuj()}{14}{subsubsection.6.1.3.1}%
+\contentsline {subsubsection}{\numberline {6.1.3.2}diagonalna()}{15}{subsubsection.6.1.3.2}%
+\contentsline {subsubsection}{\numberline {6.1.3.3}diagonalna\_k()}{15}{subsubsection.6.1.3.3}%
+\contentsline {subsubsection}{\numberline {6.1.3.4}dowroc()}{15}{subsubsection.6.1.3.4}%
+\contentsline {subsubsection}{\numberline {6.1.3.5}kolumna()}{16}{subsubsection.6.1.3.5}%
+\contentsline {subsubsection}{\numberline {6.1.3.6}losuj()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{16}{subsubsection.6.1.3.6}%
+\contentsline {subsubsection}{\numberline {6.1.3.7}losuj()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{16}{subsubsection.6.1.3.7}%
+\contentsline {subsubsection}{\numberline {6.1.3.8}nad\_przekatna()}{16}{subsubsection.6.1.3.8}%
+\contentsline {subsubsection}{\numberline {6.1.3.9}operator()()}{17}{subsubsection.6.1.3.9}%
+\contentsline {subsubsection}{\numberline {6.1.3.10}operator$\ast $()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{17}{subsubsection.6.1.3.10}%
+\contentsline {subsubsection}{\numberline {6.1.3.11}operator$\ast $()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{17}{subsubsection.6.1.3.11}%
+\contentsline {subsubsection}{\numberline {6.1.3.12}operator$\ast $=()}{17}{subsubsection.6.1.3.12}%
+\contentsline {subsubsection}{\numberline {6.1.3.13}operator+()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{18}{subsubsection.6.1.3.13}%
+\contentsline {subsubsection}{\numberline {6.1.3.14}operator+()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{18}{subsubsection.6.1.3.14}%
+\contentsline {subsubsection}{\numberline {6.1.3.15}operator++()}{18}{subsubsection.6.1.3.15}%
+\contentsline {subsubsection}{\numberline {6.1.3.16}operator+=()}{18}{subsubsection.6.1.3.16}%
+\contentsline {subsubsection}{\numberline {6.1.3.17}operator-\/()}{18}{subsubsection.6.1.3.17}%
+\contentsline {subsubsection}{\numberline {6.1.3.18}operator-\/-\/()}{18}{subsubsection.6.1.3.18}%
+\contentsline {subsubsection}{\numberline {6.1.3.19}operator-\/=()}{19}{subsubsection.6.1.3.19}%
+\contentsline {subsubsection}{\numberline {6.1.3.20}operator$<$()}{19}{subsubsection.6.1.3.20}%
+\contentsline {subsubsection}{\numberline {6.1.3.21}operator==()}{19}{subsubsection.6.1.3.21}%
+\contentsline {subsubsection}{\numberline {6.1.3.22}operator$>$()}{20}{subsubsection.6.1.3.22}%
+\contentsline {subsubsection}{\numberline {6.1.3.23}pod\_przekatna()}{20}{subsubsection.6.1.3.23}%
+\contentsline {subsubsection}{\numberline {6.1.3.24}pokaz()}{20}{subsubsection.6.1.3.24}%
+\contentsline {subsubsection}{\numberline {6.1.3.25}przekatna()}{20}{subsubsection.6.1.3.25}%
+\contentsline {subsubsection}{\numberline {6.1.3.26}szachownica()}{21}{subsubsection.6.1.3.26}%
+\contentsline {subsubsection}{\numberline {6.1.3.27}wiersz()}{21}{subsubsection.6.1.3.27}%
+\contentsline {subsubsection}{\numberline {6.1.3.28}wstaw()}{21}{subsubsection.6.1.3.28}%
+\contentsline {subsection}{\numberline {6.1.4}Friends And Related Symbol Documentation}{22}{subsection.6.1.4}%
+\contentsline {subsubsection}{\numberline {6.1.4.1}operator$\ast $}{22}{subsubsection.6.1.4.1}%
+\contentsline {subsubsection}{\numberline {6.1.4.2}operator+}{22}{subsubsection.6.1.4.2}%
+\contentsline {subsubsection}{\numberline {6.1.4.3}operator-\/}{22}{subsubsection.6.1.4.3}%
+\contentsline {subsubsection}{\numberline {6.1.4.4}operator$<$$<$}{23}{subsubsection.6.1.4.4}%
+\contentsline {subsection}{\numberline {6.1.5}Member Data Documentation}{23}{subsection.6.1.5}%
+\contentsline {subsubsection}{\numberline {6.1.5.1}dane}{23}{subsubsection.6.1.5.1}%
+\contentsline {subsubsection}{\numberline {6.1.5.2}n}{23}{subsubsection.6.1.5.2}%
+\contentsline {subsubsection}{\numberline {6.1.5.3}pojemnosc}{23}{subsubsection.6.1.5.3}%
+\contentsline {chapter}{\numberline {7}File Documentation}{25}{chapter.7}%
+\contentsline {section}{\numberline {7.1}matrix/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}main.cpp File Reference}{25}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Function Documentation}{25}{subsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.1.1}main()}{25}{subsubsection.7.1.1.1}%
+\contentsline {section}{\numberline {7.2}matrix/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}matrix.cpp File Reference}{25}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Function Documentation}{26}{subsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.1.1}operator$\ast $()}{26}{subsubsection.7.2.1.1}%
+\contentsline {subsubsection}{\numberline {7.2.1.2}operator+()}{26}{subsubsection.7.2.1.2}%
+\contentsline {subsubsection}{\numberline {7.2.1.3}operator-\/()}{26}{subsubsection.7.2.1.3}%
+\contentsline {subsubsection}{\numberline {7.2.1.4}operator$<$$<$()}{27}{subsubsection.7.2.1.4}%
+\contentsline {section}{\numberline {7.3}matrix/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}matrix.h File Reference}{27}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Detailed Description}{27}{subsection.7.3.1}%
+\contentsline {section}{\numberline {7.4}matrix.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{27}{section.7.4}%
+\contentsline {section}{\numberline {7.5}README.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}md File Reference}{28}{section.7.5}%
+\contentsline {chapter}{Index}{29}{section*.8}%

@@ -1,0 +1,148 @@
+\begin{theindex}
+
+  \item {\texorpdfstring{$\sim$}{\string~}matrix}
+    \subitem {matrix}, \hyperpage{14}
+
+  \indexspace
+
+  \item {alokuj}
+    \subitem {matrix}, \hyperpage{14}
+
+  \indexspace
+
+  \item {dane}
+    \subitem {matrix}, \hyperpage{23}
+  \item {diagonalna}
+    \subitem {matrix}, \hyperpage{14}
+  \item {diagonalna\_k}
+    \subitem {matrix}, \hyperpage{15}
+  \item {dowroc}
+    \subitem {matrix}, \hyperpage{15}
+
+  \indexspace
+
+  \item {kolumna}
+    \subitem {matrix}, \hyperpage{15}
+
+  \indexspace
+
+  \item {losuj}
+    \subitem {matrix}, \hyperpage{16}
+
+  \indexspace
+
+  \item {main}
+    \subitem {main.cpp}, \hyperpage{25}
+  \item {main.cpp}
+    \subitem {main}, \hyperpage{25}
+  \item {matrix}, \hyperpage{1}, \hyperpage{11}
+    \subitem {\texorpdfstring{$\sim$}{\string~}matrix}, \hyperpage{14}
+    \subitem {alokuj}, \hyperpage{14}
+    \subitem {dane}, \hyperpage{23}
+    \subitem {diagonalna}, \hyperpage{14}
+    \subitem {diagonalna\_k}, \hyperpage{15}
+    \subitem {dowroc}, \hyperpage{15}
+    \subitem {kolumna}, \hyperpage{15}
+    \subitem {losuj}, \hyperpage{16}
+    \subitem {matrix}, \hyperpage{13, 14}
+    \subitem {n}, \hyperpage{23}
+    \subitem {nad\_przekatna}, \hyperpage{16}
+    \subitem {operator$<$}, \hyperpage{19}
+    \subitem {operator$<$$<$}, \hyperpage{23}
+    \subitem {operator$>$}, \hyperpage{19}
+    \subitem {operator()}, \hyperpage{16}
+    \subitem {operator+}, \hyperpage{17, 18}, \hyperpage{22}
+    \subitem {operator++}, \hyperpage{18}
+    \subitem {operator+=}, \hyperpage{18}
+    \subitem {operator-\/}, \hyperpage{18}, \hyperpage{22}
+    \subitem {operator-\/-\/}, \hyperpage{18}
+    \subitem {operator-\/=}, \hyperpage{18}
+    \subitem {operator==}, \hyperpage{19}
+    \subitem {operator\texorpdfstring{$\ast$}{*}}, \hyperpage{17}, 
+		\hyperpage{22}
+    \subitem {operator\texorpdfstring{$\ast$}{*}=}, \hyperpage{17}
+    \subitem {pod\_przekatna}, \hyperpage{20}
+    \subitem {pojemnosc}, \hyperpage{23}
+    \subitem {pokaz}, \hyperpage{20}
+    \subitem {przekatna}, \hyperpage{20}
+    \subitem {szachownica}, \hyperpage{20}
+    \subitem {wiersz}, \hyperpage{21}
+    \subitem {wstaw}, \hyperpage{21}
+  \item {matrix Directory Reference}, \hyperpage{9}
+  \item {matrix.cpp}
+    \subitem {operator$<$$<$}, \hyperpage{26}
+    \subitem {operator+}, \hyperpage{26}
+    \subitem {operator-\/}, \hyperpage{26}
+    \subitem {operator\texorpdfstring{$\ast$}{*}}, \hyperpage{26}
+  \item {matrix/main.cpp}, \hyperpage{25}
+  \item {matrix/matrix.cpp}, \hyperpage{25}
+  \item {matrix/matrix.h}, \hyperpage{27}
+
+  \indexspace
+
+  \item {n}
+    \subitem {matrix}, \hyperpage{23}
+  \item {nad\_przekatna}
+    \subitem {matrix}, \hyperpage{16}
+
+  \indexspace
+
+  \item {operator$<$}
+    \subitem {matrix}, \hyperpage{19}
+  \item {operator$<$$<$}
+    \subitem {matrix}, \hyperpage{23}
+    \subitem {matrix.cpp}, \hyperpage{26}
+  \item {operator$>$}
+    \subitem {matrix}, \hyperpage{19}
+  \item {operator()}
+    \subitem {matrix}, \hyperpage{16}
+  \item {operator+}
+    \subitem {matrix}, \hyperpage{17, 18}, \hyperpage{22}
+    \subitem {matrix.cpp}, \hyperpage{26}
+  \item {operator++}
+    \subitem {matrix}, \hyperpage{18}
+  \item {operator+=}
+    \subitem {matrix}, \hyperpage{18}
+  \item {operator-\/}
+    \subitem {matrix}, \hyperpage{18}, \hyperpage{22}
+    \subitem {matrix.cpp}, \hyperpage{26}
+  \item {operator-\/-\/}
+    \subitem {matrix}, \hyperpage{18}
+  \item {operator-\/=}
+    \subitem {matrix}, \hyperpage{18}
+  \item {operator==}
+    \subitem {matrix}, \hyperpage{19}
+  \item {operator\texorpdfstring{$\ast$}{*}}
+    \subitem {matrix}, \hyperpage{17}, \hyperpage{22}
+    \subitem {matrix.cpp}, \hyperpage{26}
+  \item {operator\texorpdfstring{$\ast$}{*}=}
+    \subitem {matrix}, \hyperpage{17}
+
+  \indexspace
+
+  \item {pod\_przekatna}
+    \subitem {matrix}, \hyperpage{20}
+  \item {pojemnosc}
+    \subitem {matrix}, \hyperpage{23}
+  \item {pokaz}
+    \subitem {matrix}, \hyperpage{20}
+  \item {przekatna}
+    \subitem {matrix}, \hyperpage{20}
+
+  \indexspace
+
+  \item {README.md}, \hyperpage{28}
+
+  \indexspace
+
+  \item {szachownica}
+    \subitem {matrix}, \hyperpage{20}
+
+  \indexspace
+
+  \item {wiersz}
+    \subitem {matrix}, \hyperpage{21}
+  \item {wstaw}
+    \subitem {matrix}, \hyperpage{21}
+
+\end{theindex}
