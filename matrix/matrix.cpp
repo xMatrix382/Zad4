@@ -1,5 +1,6 @@
 #include "matrix.h"
 #include <random>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -335,18 +336,23 @@ matrix& matrix::operator+(matrix& m) {
 
 // Mnoży tę macierz przez macierz m
 matrix& matrix::operator*(matrix& m) {
-    if (dane != nullptr && m.dane != nullptr && n == m.n) {
-        std::vector<int> wynik(n * n, 0);
-        for (int wiersz = 0; wiersz < n; wiersz++) {
-            for (int kolumna = 0; kolumna < n; kolumna++) {
-                for (int k = 0; k < n; k++) {
-                    wynik[wiersz * n + kolumna] += dane[wiersz * n + k] * m.dane[k * n + kolumna];
-                }
+    if (n != m.n) {
+        throw std::invalid_argument("Nie mozna mnozyc macierzy o roznych rozmiarach.");
+    }
+    if (dane == nullptr || m.dane == nullptr) {
+        throw std::logic_error("Nie mozna mnozyc niezainicjalizowanej macierzy.");
+    }
+
+    std::vector<int> wynik(n * n, 0);
+    for (int wiersz = 0; wiersz < n; wiersz++) {
+        for (int kolumna = 0; kolumna < n; kolumna++) {
+            for (int k = 0; k < n; k++) {
+                wynik[wiersz * n + kolumna] += dane[wiersz * n + k] * m.dane[k * n + kolumna];
             }
         }
-        for (int i = 0; i < n * n; i++) {
-            dane[i] = wynik[i];
-        }
+    }
+    for (int i = 0; i < n * n; i++) {
+        dane[i] = wynik[i];
     }
     return *this;
 }

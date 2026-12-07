@@ -1,4 +1,5 @@
 ﻿#include <iostream>
+#include <stdexcept>
 #include "matrix.h"
 
 int main() {
@@ -48,6 +49,29 @@ int main() {
     std::cout << "Macierz G po G * 2:\n" << G << "\n";
     matrix I = 10 - G;
     std::cout << "Macierz I po 10 - G:\n" << I << "\n";
+
+    matrix duza_a(30);
+    matrix duza_b(30);
+    for (int i = 0; i < 30; i++) {
+        duza_a.wstaw(i, i, 2);
+        duza_b.wstaw(i, i, 3);
+    }
+    duza_a * duza_b;
+    if (duza_a.pokaz(0, 0) != 6 || duza_a.pokaz(29, 29) != 6 || duza_a.pokaz(0, 1) != 0) {
+        std::cerr << "Blad testu mnozenia macierzy 30x30.\n";
+        return 1;
+    }
+    std::cout << "Test mnozenia macierzy 30x30 zakonczony powodzeniem.\n";
+
+    matrix niezgodny_rozmiar(29);
+    try {
+        duza_a * niezgodny_rozmiar;
+        std::cerr << "Blad: mnozenie macierzy o roznych rozmiarach nie zostalo zablokowane.\n";
+        return 1;
+    }
+    catch (const std::invalid_argument& blad) {
+        std::cout << "Zabezpieczenie roznych rozmiarow: " << blad.what() << "\n";
+    }
 
     return 0;
 }
