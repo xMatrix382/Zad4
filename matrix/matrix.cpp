@@ -22,7 +22,7 @@ matrix::matrix(int n, int* t) : n(0), pojemnosc(0), dane(nullptr) {
 }
 
 // Konstruktor kopiujący
-matrix::matrix(matrix& m) : n(0), pojemnosc(0), dane(nullptr) {
+matrix::matrix(const matrix& m) : n(0), pojemnosc(0), dane(nullptr) {
     if (m.n > 0 && m.dane != nullptr) {
         alokuj(m.n);
         for (int i = 0; i < n * n; i++) {
@@ -129,12 +129,36 @@ matrix& matrix::diagonalna_k(int k, int* t) {
     return *this;
 }
 
+// Ustawia jedynki nad przekątną główną i zera na niej oraz pod nią
+matrix& matrix::nad_przekatna(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = (wiersz < kolumna) ? 1 : 0;
+            }
+        }
+    }
+    return *this;
+}
+
 // Ustawia jedynki poniżej przekątnej głównej i zera na niej oraz nad nią
 matrix& matrix::pod_przekatna(void) {
     if (dane != nullptr) {
         for (int wiersz = 0; wiersz < n; wiersz++) {
             for (int kolumna = 0; kolumna < n; kolumna++) {
                 dane[wiersz * n + kolumna] = (wiersz > kolumna) ? 1 : 0;
+            }
+        }
+    }
+    return *this;
+}
+
+// Wypełnia macierz naprzemiennie zerami i jedynkami jak szachownicę
+matrix& matrix::szachownica(void) {
+    if (dane != nullptr) {
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                dane[wiersz * n + kolumna] = ((wiersz + kolumna) % 2 == 0) ? 0 : 1;
             }
         }
     }
@@ -203,6 +227,89 @@ matrix& matrix::losuj(int x) {
         }
     }
     return *this;
+}
+
+// Dodaje elementy macierzy m do tej macierzy
+matrix& matrix::operator+(matrix& m) {
+	if (dane != nullptr && m.dane != nullptr && n == m.n) {
+		for (int i = 0; i < n * n; i++) {
+			dane[i] += m.dane[i];
+		}
+	}
+    return *this;
+}
+
+// Mnoży tę macierz przez macierz m
+matrix& matrix::operator*(matrix& m) {
+    if (dane != nullptr && m.dane != nullptr && n == m.n) {
+        std::vector<int> wynik(n * n, 0);
+        for (int wiersz = 0; wiersz < n; wiersz++) {
+            for (int kolumna = 0; kolumna < n; kolumna++) {
+                for (int k = 0; k < n; k++) {
+                    wynik[wiersz * n + kolumna] += dane[wiersz * n + k] * m.dane[k * n + kolumna];
+                }
+            }
+        }
+        for (int i = 0; i < n * n; i++) {
+            dane[i] = wynik[i];
+        }
+    }
+    return *this;
+}
+
+// Dodaje liczbę a do każdego elementu macierzy
+matrix& matrix::operator+(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] += a;
+        }
+    }
+    return *this;
+}
+
+// Mnoży każdy element macierzy przez liczbę a
+matrix& matrix::operator*(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] *= a;
+        }
+    }
+    return *this;
+}
+
+// Odejmuję liczbę a od każdego elementu macierzy
+matrix& matrix::operator-(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] -= a;
+        }
+    }
+    return *this;
+}
+
+// Dodaje macierz m do liczby a i zwraca nową macierz
+matrix operator+(int a, matrix& m) {
+    matrix wynik(m);
+    wynik + a;
+    return wynik;
+}
+
+// Mnoży macierz m przez liczbę a i zwraca nową macierz
+matrix operator*(int a, matrix& m) {
+    matrix wynik(m);
+    wynik * a;
+    return wynik;
+}
+
+// Odejmuje każdy element macierzy m od liczby a
+matrix operator-(int a, matrix& m) {
+    matrix wynik(m);
+    if (wynik.dane != nullptr) {
+        for (int i = 0; i < wynik.n * wynik.n; i++) {
+            wynik.dane[i] = a - wynik.dane[i];
+        }
+    }
+    return wynik;
 }
 
 // Wypisanie macierzy na ekran
