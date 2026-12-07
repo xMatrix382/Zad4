@@ -114,6 +114,100 @@ matrix& matrix::kolumna(int x, int* t) {
     return *this;
 }
 
+matrix& matrix::operator++(int) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i]++;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator--(int) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i]--;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator+=(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] += a;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator-=(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] -= a;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator*=(int a) {
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] *= a;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator()(double a) {
+    int czesc_calkowita = static_cast<int>(a);
+    if (dane != nullptr) {
+        for (int i = 0; i < n * n; i++) {
+            dane[i] += czesc_calkowita;
+        }
+    }
+    return *this;
+}
+
+bool matrix::operator==(const matrix& m) const {
+    if (n != m.n) {
+        return false;
+    }
+    if (dane == nullptr || m.dane == nullptr) {
+        return dane == nullptr && m.dane == nullptr;
+    }
+    for (int i = 0; i < n * n; i++) {
+        if (dane[i] != m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool matrix::operator>(const matrix& m) const {
+    if (n != m.n || n <= 0 || dane == nullptr || m.dane == nullptr) {
+        return false;
+    }
+    for (int i = 0; i < n * n; i++) {
+        if (dane[i] <= m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool matrix::operator<(const matrix& m) const {
+    if (n != m.n || n <= 0 || dane == nullptr || m.dane == nullptr) {
+        return false;
+    }
+    for (int i = 0; i < n * n; i++) {
+        if (dane[i] >= m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 // Zwraca wartość elementu (x, y)
 int matrix::pokaz(int x, int y) {
     if (dane != nullptr && x >= 0 && x < n && y >= 0 && y < n) {

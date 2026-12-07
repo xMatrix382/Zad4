@@ -20,6 +20,15 @@ public:
     matrix& diagonalna(int* t);
     matrix& diagonalna_k(int k, int* t);
     matrix& kolumna(int x, int* t);
+    matrix& operator++(int);
+    matrix& operator--(int);
+    matrix& operator+=(int a);
+    matrix& operator-=(int a);
+    matrix& operator*=(int a);
+    matrix& operator()(double a);
+    bool operator==(const matrix& m) const;
+    bool operator>(const matrix& m) const;
+    bool operator<(const matrix& m) const;
     int pokaz(int x, int y);
 
     friend std::ostream& operator<<(std::ostream& o, matrix& m);
